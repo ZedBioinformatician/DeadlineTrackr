@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>DeadlineTrackr</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">◷ <strong>DeadlineTrackr</strong>
+    </div>
+    <span class="version">v0.5.0</span>
+  </header>
+  <main>
+    <p class="subtitle">Save opportunities before time runs out.</p>
+    <button id="scan" class="primary">Scan this page</button>
+    <p id="message" role="status" aria-live="polite">Open an opportunity page and scan it.</p>
+    <form id="form" hidden>
+      <label for="title">Opportunity title</label>
+      <input id="title" required maxlength="180" />
+      <label for="url">Source URL</label>
+      <input id="url" type="url" required />
+      <label for="deadline">Application deadline</label>
+      <input id="deadline" type="date" required />
+      <div id="matches" hidden>
+      </div>
+      <label for="reminder">Remind me</label>
+      <select id="reminder">
+        <option value="1">1 day before</option>
+        <option value="3" selected>3 days before</option>
+        <option value="7">7 days before</option>
+        <option value="0">On the deadline day</option>
+        <option value="none">No reminder</option>
+      </select>
+      <p id="reminder-preview" class="hint">
+      </p>
+      <fieldset class="requirements">
+        <legend>Suggested application requirements</legend>
+        <p id="requirements-note" class="hint">
+        </p>
+        <div id="requirements-list">
+        </div>
+      </fieldset>
+      <button class="primary" type="submit">Save opportunity</button>
+    </form>
+    <button id="dashboard" class="secondary" type="button">Open application dashboard</button>
+    <button id="test-notification" class="secondary" type="button">Test notification</button>
+    <button id="test-alarm" class="secondary" type="button">Test alarm in 60 seconds</button>
+    <button id="diagnostics" class="secondary" type="button">Refresh reminder diagnostics</button>
+    <div id="diagnostic-output" role="status" style="white-space:pre-wrap;font-size:12px">
+    </div>
+    <section class="saved">
+      <div class="section-head">
+        <h2>Saved opportunities</h2>
+        <span id="count">0</span>
+      </div>
+      <div id="saved-list">
+      </div>
+    </section>
+  </main>
+  <script src="utils/date-parser.js">
+  </script>
+  <script src="popup.js">
+  </script>
+</body>
+</html>

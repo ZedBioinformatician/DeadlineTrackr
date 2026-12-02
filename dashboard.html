@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>DeadlineTrackr Dashboard</title>
+    <link rel="stylesheet" href="dashboard.css">
+  </head>
+  <body>
+    <header>
+      <div>
+        <h1>◷ DeadlineTrackr</h1>
+        <p>Application readiness dashboard</p>
+      </div>
+      <span>v0.5.0</span>
+    </header>
+    <main>
+      <section class="stats" id="stats">
+      </section>
+      <section class="tools">
+        <button id="manual" class="primary">+ Add opportunity</button>
+        <button id="export">Export backup</button>
+        <button id="import">Import backup</button>
+        <input id="backup-file" type="file" accept=".json,application/json" hidden>
+      </section>
+      <form id="manual-form" class="card" hidden>
+        <div class="fields">
+          <label>Title<input id="manual-title" required maxlength="180">
+        </label>
+        <label>Source URL (optional)<input id="manual-url" type="url">
+      </label>
+      <label>Deadline<input id="manual-date" type="date" required>
+    </label>
+    <label>Reminder<select id="manual-reminder">
+    <option value="3">3 days before</option>
+    <option value="1">1 day before</option>
+    <option value="7">7 days before</option>
+    <option value="0">On deadline day</option>
+    <option value="none">None</option>
+  </select>
+</label>
+</div>
+<div class="tools">
+  <button class="primary">Save opportunity</button>
+  <button type="button" id="cancel-manual">Cancel</button>
+</div>
+</form>
+<section class="toolbar">
+  <label>Search <input id="search" placeholder="Opportunity title or URL">
+</label>
+<label>Filter <select id="filter">
+<option value="all">All applications</option>
+<option value="upcoming">Upcoming (7 days)</option>
+<option value="overdue">Overdue</option>
+<option value="Saved">Saved</option>
+<option value="Preparing">Preparing</option>
+<option value="Ready">Ready</option>
+<option value="Submitted">Submitted</option>
+</select>
+</label>
+<label>Sort <select id="sort">
+<option value="deadline">Nearest deadline</option>
+<option value="newest">Recently added</option>
+<option value="readiness">Least prepared</option>
+</select>
+</label>
+</section>
+<p id="feedback" role="status">
+</p>
+<section id="list" class="list">
+</section>
+</main>
+<script src="dashboard.js">
+</script>
+</body>
+</html>
